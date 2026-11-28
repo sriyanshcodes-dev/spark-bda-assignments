@@ -1,0 +1,277 @@
+================================================================================
+ASSIGNMENT 2: SALES DATA PROCESSING USING APACHE SPARK DATAFRAMES
+================================================================================
+Spark Version : 3.5.3
+Master        : local[*]
+Spark Web UI  : http://192.168.20.80:4040
+Dataset Path  : /home/zen/Documents/spark_bda/assignment2_dataframe/data/sales_transactions.csv
+
+--- [Task 3.1] Dataset Schema and Structure ---
+root
+ |-- Transaction_ID: string (nullable = true)
+ |-- Product_Name: string (nullable = true)
+ |-- Category: string (nullable = true)
+ |-- Store_Location: string (nullable = true)
+ |-- Quantity_Sold: integer (nullable = true)
+ |-- Unit_Price: integer (nullable = true)
+ |-- Transaction_Date: date (nullable = true)
+
+Total Raw Rows    : 50
+Total Columns     : 7
+Sample Raw Records (first 10):
++--------------+---------------------------+-----------+--------------+-------------+----------+----------------+
+|Transaction_ID|Product_Name               |Category   |Store_Location|Quantity_Sold|Unit_Price|Transaction_Date|
++--------------+---------------------------+-----------+--------------+-------------+----------+----------------+
+|TXN001        |Dell Inspiron Laptop       |Electronics|Bengaluru     |2            |54000     |2026-01-05      |
+|TXN002        |Logitech Wireless Mouse    |Accessories|Mumbai        |15           |850       |2026-01-05      |
+|TXN003        |Ergonomic Office Chair     |Furniture  |Delhi         |4            |12500     |2026-01-06      |
+|TXN004        |Samsung 27-inch Monitor    |Electronics|Hyderabad     |3            |18500     |2026-01-07      |
+|TXN005        |HP LaserJet Printer        |Electronics|Chennai       |2            |16200     |2026-01-08      |
+|TXN006        |Mechanical Keyboard        |Accessories|Bengaluru     |10           |3200      |2026-01-09      |
+|TXN007        |Standing Wooden Desk       |Furniture  |Pune          |2            |22000     |2026-01-10      |
+|TXN008        |LG Microwave Oven          |Appliances |Mumbai        |3            |11500     |2026-01-11      |
+|TXN009        |Noise Cancelling Headphones|Electronics|Delhi         |6            |4500      |2026-01-12      |
+|TXN010        |A4 Printing Paper Ream     |Stationery |Chennai       |25           |320       |2026-01-13      |
++--------------+---------------------------+-----------+--------------+-------------+----------+----------------+
+only showing top 10 rows
+
+
+--- [Task 3.2] Missing and Invalid Values Analysis ---
+Null / Empty Counts per Column:
++--------------+------------+--------+--------------+-------------+----------+----------------+
+|Transaction_ID|Product_Name|Category|Store_Location|Quantity_Sold|Unit_Price|Transaction_Date|
++--------------+------------+--------+--------------+-------------+----------+----------------+
+|0             |1           |0       |1             |1            |0         |0               |
++--------------+------------+--------+--------------+-------------+----------+----------------+
+
+Invalid / Incomplete Records Found: 5
++--------------+-----------------------+-----------+--------------+-------------+----------+----------------+
+|Transaction_ID|Product_Name           |Category   |Store_Location|Quantity_Sold|Unit_Price|Transaction_Date|
++--------------+-----------------------+-----------+--------------+-------------+----------+----------------+
+|TXN041        |Mechanical Keyboard    |Accessories|NULL          |6            |3200      |2026-02-14      |
+|TXN042        |Samsung 27-inch Monitor|Electronics|Pune          |-2           |18500     |2026-02-15      |
+|TXN043        |Philips Air Fryer      |Appliances |Delhi         |NULL         |7800      |2026-02-16      |
+|TXN044        |NULL                   |Stationery |Mumbai        |10           |450       |2026-02-17      |
+|TXN045        |Dell Inspiron Laptop   |Electronics|Chennai       |2            |0         |2026-02-18      |
++--------------+-----------------------+-----------+--------------+-------------+----------+----------------+
+
+Valid Clean Records Retained: 45
+
+--- [Task 3.3] Total Sales Amount per Transaction (Top 15 by ID) ---
++--------------+---------------------------+-----------+--------------+-------------+----------+-----------+
+|Transaction_ID|Product_Name               |Category   |Store_Location|Quantity_Sold|Unit_Price|Total_Sales|
++--------------+---------------------------+-----------+--------------+-------------+----------+-----------+
+|TXN001        |Dell Inspiron Laptop       |Electronics|Bengaluru     |2            |54000     |108000     |
+|TXN002        |Logitech Wireless Mouse    |Accessories|Mumbai        |15           |850       |12750      |
+|TXN003        |Ergonomic Office Chair     |Furniture  |Delhi         |4            |12500     |50000      |
+|TXN004        |Samsung 27-inch Monitor    |Electronics|Hyderabad     |3            |18500     |55500      |
+|TXN005        |HP LaserJet Printer        |Electronics|Chennai       |2            |16200     |32400      |
+|TXN006        |Mechanical Keyboard        |Accessories|Bengaluru     |10           |3200      |32000      |
+|TXN007        |Standing Wooden Desk       |Furniture  |Pune          |2            |22000     |44000      |
+|TXN008        |LG Microwave Oven          |Appliances |Mumbai        |3            |11500     |34500      |
+|TXN009        |Noise Cancelling Headphones|Electronics|Delhi         |6            |4500      |27000      |
+|TXN010        |A4 Printing Paper Ream     |Stationery |Chennai       |25           |320       |8000       |
+|TXN011        |Apple iPad Air             |Electronics|Mumbai        |2            |58000     |116000     |
+|TXN012        |USB-C Multiport Hub        |Accessories|Hyderabad     |12           |1450      |17400      |
+|TXN013        |Philips Air Fryer          |Appliances |Bengaluru     |4            |7800      |31200      |
+|TXN014        |Bookshelf 5-Tier           |Furniture  |Delhi         |3            |6800      |20400      |
+|TXN015        |Whiteboard Magnetic        |Stationery |Pune          |5            |1800      |9000       |
++--------------+---------------------------+-----------+--------------+-------------+----------+-----------+
+only showing top 15 rows
+
+
+--- [Task 3.4] Total Revenue by Product Category ---
++-----------+------------+----------------+-----------------+
+|Category   |Transactions|Total_Units_Sold|Total_Revenue_INR|
++-----------+------------+----------------+-----------------+
+|Electronics|12          |34              |612200           |
+|Appliances |8           |17              |332300           |
+|Furniture  |8           |23              |323100           |
+|Accessories|10          |121             |170750           |
+|Stationery |7           |144             |49600            |
++-----------+------------+----------------+-----------------+
+
+
+--- [Task 3.5a] Top 5 Best-Selling Products (by Total Revenue) ---
++-----------------------+-----------+----------------+-----------------+
+|Product_Name           |Category   |Total_Units_Sold|Total_Revenue_INR|
++-----------------------+-----------+----------------+-----------------+
+|Apple iPad Air         |Electronics|3               |174000           |
+|Dell Inspiron Laptop   |Electronics|3               |162000           |
+|Samsung 27-inch Monitor|Electronics|7               |129500           |
+|Bosch Dish Washer      |Appliances |3               |126000           |
+|Ergonomic Office Chair |Furniture  |9               |112500           |
++-----------------------+-----------+----------------+-----------------+
+
+--- [Task 3.5b] Top 5 Best-Selling Products (by Quantity Sold) ---
++-----------------------+-----------+----------------+-----------------+
+|Product_Name           |Category   |Total_Units_Sold|Total_Revenue_INR|
++-----------------------+-----------+----------------+-----------------+
+|Gel Pen Pack (12 pcs)  |Stationery |70              |12600            |
+|A4 Printing Paper Ream |Stationery |65              |20800            |
+|Logitech Wireless Mouse|Accessories|51              |43350            |
+|USB-C Multiport Hub    |Accessories|36              |52200            |
+|Mechanical Keyboard    |Accessories|18              |57600            |
++-----------------------+-----------+----------------+-----------------+
+
+
+--- [Task 3.6] Location-Wise Revenue ---
++--------------+------------+----------------+-----------------+-------------------+
+|Store_Location|Transactions|Total_Units_Sold|Total_Revenue_INR|Avg_Order_Value_INR|
++--------------+------------+----------------+-----------------+-------------------+
+|Bengaluru     |10          |82              |479300           |47930.0            |
+|Mumbai        |8           |60              |315410           |39426.25           |
+|Delhi         |8           |65              |236400           |29550.0            |
+|Hyderabad     |7           |43              |229940           |32848.57           |
+|Chennai       |6           |58              |120400           |20066.67           |
+|Pune          |6           |31              |106500           |17750.0            |
++--------------+------------+----------------+-----------------+-------------------+
+
+
+--- [Task 3.7] High-Value Transactions (Total Sales > ₹10,000) ---
+Count of Transactions > ₹10,000: 36
++--------------+---------------------------+-----------+--------------+-------------+----------+-----------+
+|Transaction_ID|Product_Name               |Category   |Store_Location|Quantity_Sold|Unit_Price|Total_Sales|
++--------------+---------------------------+-----------+--------------+-------------+----------+-----------+
+|TXN011        |Apple iPad Air             |Electronics|Mumbai        |2            |58000     |116000     |
+|TXN001        |Dell Inspiron Laptop       |Electronics|Bengaluru     |2            |54000     |108000     |
+|TXN048        |Bosch Dish Washer          |Appliances |Bengaluru     |2            |42000     |84000      |
+|TXN021        |Samsung 27-inch Monitor    |Electronics|Bengaluru     |4            |18500     |74000      |
+|TXN023        |Dyson Vacuum Cleaner       |Appliances |Delhi         |2            |34000     |68000      |
+|TXN031        |Ergonomic Office Chair     |Furniture  |Bengaluru     |5            |12500     |62500      |
+|TXN040        |Executive Leather Chair    |Furniture  |Mumbai        |3            |19500     |58500      |
+|TXN038        |Apple iPad Air             |Electronics|Bengaluru     |1            |58000     |58000      |
+|TXN004        |Samsung 27-inch Monitor    |Electronics|Hyderabad     |3            |18500     |55500      |
+|TXN025        |Dell Inspiron Laptop       |Electronics|Hyderabad     |1            |54000     |54000      |
+|TXN003        |Ergonomic Office Chair     |Furniture  |Delhi         |4            |12500     |50000      |
+|TXN007        |Standing Wooden Desk       |Furniture  |Pune          |2            |22000     |44000      |
+|TXN018        |Bosch Dish Washer          |Appliances |Mumbai        |1            |42000     |42000      |
+|TXN019        |Executive Leather Chair    |Furniture  |Hyderabad     |2            |19500     |39000      |
+|TXN008        |LG Microwave Oven          |Appliances |Mumbai        |3            |11500     |34500      |
+|TXN047        |Dyson Vacuum Cleaner       |Appliances |Hyderabad     |1            |34000     |34000      |
+|TXN005        |HP LaserJet Printer        |Electronics|Chennai       |2            |16200     |32400      |
+|TXN006        |Mechanical Keyboard        |Accessories|Bengaluru     |10           |3200      |32000      |
+|TXN017        |Sony Bluetooth Speaker     |Electronics|Chennai       |5            |6400      |32000      |
+|TXN013        |Philips Air Fryer          |Appliances |Bengaluru     |4            |7800      |31200      |
+|TXN009        |Noise Cancelling Headphones|Electronics|Delhi         |6            |4500      |27000      |
+|TXN026        |Study Table Compact        |Furniture  |Chennai       |3            |8900      |26700      |
+|TXN020        |Mechanical Keyboard        |Accessories|Delhi         |8            |3200      |25600      |
+|TXN034        |Sony Bluetooth Speaker     |Electronics|Mumbai        |4            |6400      |25600      |
+|TXN032        |LG Microwave Oven          |Appliances |Hyderabad     |2            |11500     |23000      |
+|TXN036        |Standing Wooden Desk       |Furniture  |Delhi         |1            |22000     |22000      |
+|TXN014        |Bookshelf 5-Tier           |Furniture  |Delhi         |3            |6800      |20400      |
+|TXN029        |USB-C Multiport Hub        |Accessories|Mumbai        |14           |1450      |20300      |
+|TXN012        |USB-C Multiport Hub        |Accessories|Hyderabad     |12           |1450      |17400      |
+|TXN016        |Logitech Wireless Mouse    |Accessories|Bengaluru     |20           |850       |17000      |
+|TXN030        |HP LaserJet Printer        |Electronics|Delhi         |1            |16200     |16200      |
+|TXN027        |Philips Air Fryer          |Appliances |Pune          |2            |7800      |15600      |
+|TXN050        |USB-C Multiport Hub        |Accessories|Pune          |10           |1450      |14500      |
+|TXN033        |Logitech Wireless Mouse    |Accessories|Chennai       |16           |850       |13600      |
+|TXN035        |Noise Cancelling Headphones|Electronics|Pune          |3            |4500      |13500      |
+|TXN002        |Logitech Wireless Mouse    |Accessories|Mumbai        |15           |850       |12750      |
++--------------+---------------------------+-----------+--------------+-------------+----------+-----------+
+
+
+--- [Task 4] Multi-Dimensional Grouping: Location x Category (Revenue >= ₹20,000) ---
++--------------+-----------+------+-------------------+
+|Store_Location|Category   |Orders|Segment_Revenue_INR|
++--------------+-----------+------+-------------------+
+|Bengaluru     |Electronics|3     |240000             |
+|Bengaluru     |Appliances |2     |115200             |
+|Bengaluru     |Furniture  |1     |62500              |
+|Bengaluru     |Accessories|2     |49000              |
+|Chennai       |Electronics|2     |64400              |
+|Chennai       |Furniture  |1     |26700              |
+|Chennai       |Accessories|2     |21300              |
+|Delhi         |Furniture  |3     |92400              |
+|Delhi         |Appliances |1     |68000              |
+|Delhi         |Electronics|2     |43200              |
+|Delhi         |Accessories|1     |25600              |
+|Hyderabad     |Electronics|2     |109500             |
+|Hyderabad     |Appliances |2     |57000              |
+|Hyderabad     |Furniture  |1     |39000              |
+|Mumbai        |Electronics|2     |141600             |
+|Mumbai        |Appliances |2     |76500              |
+|Mumbai        |Furniture  |1     |58500              |
+|Mumbai        |Accessories|2     |33050              |
+|Pune          |Furniture  |1     |44000              |
+|Pune          |Accessories|2     |24400              |
++--------------+-----------+------+-------------------+
+
+
+--- [Task 5] RDD vs DataFrame Execution Comparison ---
+  RDD API Execution Time       : 0.9363 s
+  DataFrame API Execution Time : 0.3631 s
+  RDD Results:
+    Electronics     -> ₹612,200.00
+    Appliances      -> ₹332,300.00
+    Furniture       -> ₹323,100.00
+    Accessories     -> ₹170,750.00
+    Stationery      -> ₹49,600.00
+  DataFrame Results:
+    Electronics     -> ₹612,200.00
+    Appliances      -> ₹332,300.00
+    Furniture       -> ₹323,100.00
+    Accessories     -> ₹170,750.00
+    Stationery      -> ₹49,600.00
+
+--- [Task 6 & 7] Lazy Evaluation & Catalyst Optimizer Execution Plans ---
+  Jobs before defining transformations : 32
+  Jobs after defining transformations  : 32
+  -> Zero Spark jobs triggered until an Action (.show/.collect) is called!
+
+  [Catalyst Optimizer Plans via .explain(extended=True)]:
+== Parsed Logical Plan ==
+'Sort ['High_Value_Revenue DESC NULLS LAST], true
++- Aggregate [Store_Location#20], [Store_Location#20, sum(Total_Sales#2363) AS High_Value_Revenue#2381L]
+   +- Filter (Total_Sales#2363 > 10000)
+      +- Project [Transaction_ID#17, Product_Name#18, Category#19, Store_Location#20, Quantity_Sold#21, Unit_Price#22, Transaction_Date#23, (Quantity_Sold#21 * Unit_Price#22) AS Total_Sales#2363]
+         +- Filter NOT (((((((((((isnull(Transaction_ID#17) OR isnull(Product_Name#18)) OR (trim(Product_Name#18, None) = )) OR isnull(Category#19)) OR (trim(Category#19, None) = )) OR isnull(Store_Location#20)) OR (trim(Store_Location#20, None) = )) OR isnull(Quantity_Sold#21)) OR (Quantity_Sold#21 <= 0)) OR isnull(Unit_Price#22)) OR (Unit_Price#22 <= 0)) OR isnull(Transaction_Date#23))
+            +- Relation [Transaction_ID#17,Product_Name#18,Category#19,Store_Location#20,Quantity_Sold#21,Unit_Price#22,Transaction_Date#23] csv
+
+== Analyzed Logical Plan ==
+Store_Location: string, High_Value_Revenue: bigint
+Sort [High_Value_Revenue#2381L DESC NULLS LAST], true
++- Aggregate [Store_Location#20], [Store_Location#20, sum(Total_Sales#2363) AS High_Value_Revenue#2381L]
+   +- Filter (Total_Sales#2363 > 10000)
+      +- Project [Transaction_ID#17, Product_Name#18, Category#19, Store_Location#20, Quantity_Sold#21, Unit_Price#22, Transaction_Date#23, (Quantity_Sold#21 * Unit_Price#22) AS Total_Sales#2363]
+         +- Filter NOT (((((((((((isnull(Transaction_ID#17) OR isnull(Product_Name#18)) OR (trim(Product_Name#18, None) = )) OR isnull(Category#19)) OR (trim(Category#19, None) = )) OR isnull(Store_Location#20)) OR (trim(Store_Location#20, None) = )) OR isnull(Quantity_Sold#21)) OR (Quantity_Sold#21 <= 0)) OR isnull(Unit_Price#22)) OR (Unit_Price#22 <= 0)) OR isnull(Transaction_Date#23))
+            +- Relation [Transaction_ID#17,Product_Name#18,Category#19,Store_Location#20,Quantity_Sold#21,Unit_Price#22,Transaction_Date#23] csv
+
+== Optimized Logical Plan ==
+Sort [High_Value_Revenue#2381L DESC NULLS LAST], true
++- Aggregate [Store_Location#20], [Store_Location#20, sum(Total_Sales#2363) AS High_Value_Revenue#2381L]
+   +- Project [Store_Location#20, Total_Sales#2363]
+      +- Filter (isnotnull(Total_Sales#2363) AND (Total_Sales#2363 > 10000))
+         +- InMemoryRelation [Transaction_ID#17, Product_Name#18, Category#19, Store_Location#20, Quantity_Sold#21, Unit_Price#22, Transaction_Date#23, Total_Sales#2363], StorageLevel(disk, memory, deserialized, 1 replicas)
+               +- *(1) Project [Transaction_ID#17, Product_Name#18, Category#19, Store_Location#20, Quantity_Sold#21, Unit_Price#22, Transaction_Date#23, (Quantity_Sold#21 * Unit_Price#22) AS Total_Sales#239]
+                  +- *(1) Filter (((((((((((isnotnull(Transaction_ID#17) AND isnotnull(Product_Name#18)) AND NOT (trim(Product_Name#18, None) = )) AND isnotnull(Category#19)) AND NOT (trim(Category#19, None) = )) AND isnotnull(Store_Location#20)) AND NOT (trim(Store_Location#20, None) = )) AND isnotnull(Quantity_Sold#21)) AND (Quantity_Sold#21 > 0)) AND isnotnull(Unit_Price#22)) AND (Unit_Price#22 > 0)) AND isnotnull(Transaction_Date#23))
+                     +- FileScan csv [Transaction_ID#17,Product_Name#18,Category#19,Store_Location#20,Quantity_Sold#21,Unit_Price#22,Transaction_Date#23] Batched: false, DataFilters: [isnotnull(Transaction_ID#17), isnotnull(Product_Name#18), NOT (trim(Product_Name#18, None) = ), ..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/zen/Documents/spark_bda/assignment2_dataframe/data/sales_tr..., PartitionFilters: [], PushedFilters: [IsNotNull(Transaction_ID), IsNotNull(Product_Name), IsNotNull(Category), IsNotNull(Store_Locatio..., ReadSchema: struct<Transaction_ID:string,Product_Name:string,Category:string,Store_Location:string,Quantity_S...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [High_Value_Revenue#2381L DESC NULLS LAST], true, 0
+   +- Exchange rangepartitioning(High_Value_Revenue#2381L DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=800]
+      +- HashAggregate(keys=[Store_Location#20], functions=[sum(Total_Sales#2363)], output=[Store_Location#20, High_Value_Revenue#2381L])
+         +- Exchange hashpartitioning(Store_Location#20, 4), ENSURE_REQUIREMENTS, [plan_id=797]
+            +- HashAggregate(keys=[Store_Location#20], functions=[partial_sum(Total_Sales#2363)], output=[Store_Location#20, sum#2505L])
+               +- Filter (isnotnull(Total_Sales#2363) AND (Total_Sales#2363 > 10000))
+                  +- InMemoryTableScan [Store_Location#20, Total_Sales#2363], [isnotnull(Total_Sales#2363), (Total_Sales#2363 > 10000)]
+                        +- InMemoryRelation [Transaction_ID#17, Product_Name#18, Category#19, Store_Location#20, Quantity_Sold#21, Unit_Price#22, Transaction_Date#23, Total_Sales#2363], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              +- *(1) Project [Transaction_ID#17, Product_Name#18, Category#19, Store_Location#20, Quantity_Sold#21, Unit_Price#22, Transaction_Date#23, (Quantity_Sold#21 * Unit_Price#22) AS Total_Sales#239]
+                                 +- *(1) Filter (((((((((((isnotnull(Transaction_ID#17) AND isnotnull(Product_Name#18)) AND NOT (trim(Product_Name#18, None) = )) AND isnotnull(Category#19)) AND NOT (trim(Category#19, None) = )) AND isnotnull(Store_Location#20)) AND NOT (trim(Store_Location#20, None) = )) AND isnotnull(Quantity_Sold#21)) AND (Quantity_Sold#21 > 0)) AND isnotnull(Unit_Price#22)) AND (Unit_Price#22 > 0)) AND isnotnull(Transaction_Date#23))
+                                    +- FileScan csv [Transaction_ID#17,Product_Name#18,Category#19,Store_Location#20,Quantity_Sold#21,Unit_Price#22,Transaction_Date#23] Batched: false, DataFilters: [isnotnull(Transaction_ID#17), isnotnull(Product_Name#18), NOT (trim(Product_Name#18, None) = ), ..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/zen/Documents/spark_bda/assignment2_dataframe/data/sales_tr..., PartitionFilters: [], PushedFilters: [IsNotNull(Transaction_ID), IsNotNull(Product_Name), IsNotNull(Category), IsNotNull(Store_Locatio..., ReadSchema: struct<Transaction_ID:string,Product_Name:string,Category:string,Store_Location:string,Quantity_S...
+
+  Triggering Action (.show()) on optimized DataFrame query:
++--------------+------------------+
+|Store_Location|High_Value_Revenue|
++--------------+------------------+
+|Bengaluru     |466700            |
+|Mumbai        |309650            |
+|Delhi         |229200            |
+|Hyderabad     |222900            |
+|Chennai       |104700            |
+|Pune          |87600             |
++--------------+------------------+
+
+  Jobs after calling .show() action    : 34

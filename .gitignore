@@ -1,0 +1,17 @@
+.venv/
+.scala-build/
+.bsp/
+target/
+__pycache__/
+*.py[cod]
+*.class
+*.log
+spark-warehouse/
+derby.log
+metastore_db/
+.idea/
+.vscode/
+WhatsApp Image *.jpeg
+*.zip
+
+

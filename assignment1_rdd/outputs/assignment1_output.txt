@@ -1,0 +1,137 @@
+================================================================================
+ASSIGNMENT 1: STUDENT ACADEMIC PERFORMANCE ANALYSIS USING APACHE SPARK RDDS
+================================================================================
+Spark Version : 3.5.3
+Master        : local[*]
+Spark Web UI  : http://192.168.20.80:4040
+
+[Task 2] Created StudentRDD with 4 partitions.
+
+--- [Task 3.1] All Student Records ---
+Student(ID=S101  , Name=Aarav Sharma      , Dept=CSE   , Sem=5, Marks=88.50)
+Student(ID=S102  , Name=Diya Nair         , Dept=ECE   , Sem=5, Marks=76.00)
+Student(ID=S103  , Name=Rohan Verma       , Dept=CSE   , Sem=3, Marks=64.00)
+Student(ID=S104  , Name=Meera Iyer        , Dept=MECH  , Sem=7, Marks=81.50)
+Student(ID=S105  , Name=Karthik Reddy     , Dept=IT    , Sem=5, Marks=92.00)
+Student(ID=S106  , Name=Ananya Gupta      , Dept=ECE   , Sem=3, Marks=72.50)
+Student(ID=S107  , Name=Vikram Joshi      , Dept=CIVIL , Sem=7, Marks=68.00)
+Student(ID=S108  , Name=Sneha Kulkarni    , Dept=CSE   , Sem=7, Marks=95.50)
+Student(ID=S109  , Name=Aditya Menon      , Dept=IT    , Sem=3, Marks=79.00)
+Student(ID=S110  , Name=Priya Deshmukh    , Dept=MECH  , Sem=5, Marks=74.00)
+Student(ID=S111  , Name=Siddharth Rao     , Dept=CIVIL , Sem=5, Marks=84.00)
+Student(ID=S112  , Name=Neha Patel        , Dept=CSE   , Sem=3, Marks=91.00)
+Student(ID=S113  , Name=Arjun Krishnan    , Dept=ECE   , Sem=7, Marks=58.50)
+Student(ID=S114  , Name=Kavya Krishnan    , Dept=IT    , Sem=7, Marks=86.50)
+Student(ID=S115  , Name=Rahul Bansal      , Dept=MECH  , Sem=3, Marks=75.00)
+
+--- [Task 3.2] Students Scoring More Than 75 Marks ---
+Student(ID=S108  , Name=Sneha Kulkarni    , Dept=CSE   , Sem=7, Marks=95.50)
+Student(ID=S105  , Name=Karthik Reddy     , Dept=IT    , Sem=5, Marks=92.00)
+Student(ID=S112  , Name=Neha Patel        , Dept=CSE   , Sem=3, Marks=91.00)
+Student(ID=S101  , Name=Aarav Sharma      , Dept=CSE   , Sem=5, Marks=88.50)
+Student(ID=S114  , Name=Kavya Krishnan    , Dept=IT    , Sem=7, Marks=86.50)
+Student(ID=S111  , Name=Siddharth Rao     , Dept=CIVIL , Sem=5, Marks=84.00)
+Student(ID=S104  , Name=Meera Iyer        , Dept=MECH  , Sem=7, Marks=81.50)
+Student(ID=S109  , Name=Aditya Menon      , Dept=IT    , Sem=3, Marks=79.00)
+Student(ID=S102  , Name=Diya Nair         , Dept=ECE   , Sem=5, Marks=76.00)
+
+--- [Task 3.3] Total Number of Students in Each Department ---
+  Department: CIVIL  -> Total Students: 2
+  Department: CSE    -> Total Students: 4
+  Department: ECE    -> Total Students: 3
+  Department: IT     -> Total Students: 3
+  Department: MECH   -> Total Students: 3
+
+--- [Task 3.4] Average Marks of Students ---
+  Total Students : 15
+  Total Marks    : 1186.00
+  Average Marks  : 79.07
+  Department-wise Average Marks:
+    CIVIL  -> 76.00
+    CSE    -> 84.75
+    ECE    -> 69.00
+    IT     -> 85.83
+    MECH   -> 76.83
+
+--- [Task 3.5] Student with the Highest Marks ---
+  Top Scorer: Student(ID=S108  , Name=Sneha Kulkarni    , Dept=CSE   , Sem=7, Marks=95.50)
+
+--- [Task 4] RDD Transformations vs Actions ---
+  Jobs executed so far: 9
+  Jobs executed immediately after defining filter() and map() transformations: 9
+  -> Transformations only build the lineage graph; no computation occurs yet.
+  Action count() returned 7 records (CSE & IT students).
+  Jobs executed after calling count() action: 10
+  Action take(3) results:
+    AARAV SHARMA         : 88.50
+    ROHAN VERMA          : 64.00
+    KARTHIK REDDY        : 92.00
+
+--- [Task 5] Observing Spark Lazy Evaluation Behaviour ---
+  Step 1: Defining transformation pipeline: filter(marks >= 80) -> map(label) -> map(bonus)
+  Step 2: Transformations defined. Notice ZERO '[Lazy Trace]' lines printed above!
+  Step 3: Now invoking collect() action to trigger evaluation...
+    [Lazy Trace - filter] Evaluating S104 (81.5)
+    [Lazy Trace - map1]   Formatting Meera Iyer
+    [Lazy Trace - filter] Evaluating S112 (91.0)
+    [Lazy Trace - map1]   Formatting Neha Patel
+    [Lazy Trace - filter] Evaluating S101 (88.5)
+    [Lazy Trace - map1]   Formatting Aarav Sharma
+    [Lazy Trace - map2]   Computing distinction status for Aarav Sharma
+    [Lazy Trace - filter] Evaluating S108 (95.5)
+    [Lazy Trace - map1]   Formatting Sneha Kulkarni
+    [Lazy Trace - map2]   Computing distinction status for Sneha Kulkarni
+    [Lazy Trace - map2]   Computing distinction status for Neha Patel
+    [Lazy Trace - map2]   Computing distinction status for Meera Iyer
+    [Lazy Trace - filter] Evaluating S113 (58.5)
+    [Lazy Trace - filter] Evaluating S109 (79.0)
+    [Lazy Trace - filter] Evaluating S110 (74.0)
+    [Lazy Trace - filter] Evaluating S111 (84.0)
+    [Lazy Trace - map1]   Formatting Siddharth Rao
+    [Lazy Trace - map2]   Computing distinction status for Siddharth Rao
+    [Lazy Trace - filter] Evaluating S102 (76.0)
+    [Lazy Trace - filter] Evaluating S103 (64.0)
+    [Lazy Trace - filter] Evaluating S105 (92.0)
+    [Lazy Trace - map1]   Formatting Karthik Reddy
+    [Lazy Trace - map2]   Computing distinction status for Karthik Reddy
+    [Lazy Trace - filter] Evaluating S106 (72.5)
+    [Lazy Trace - filter] Evaluating S114 (86.5)
+    [Lazy Trace - map1]   Formatting Kavya Krishnan
+    [Lazy Trace - map2]   Computing distinction status for Kavya Krishnan
+    [Lazy Trace - filter] Evaluating S107 (68.0)
+    [Lazy Trace - filter] Evaluating S115 (75.0)
+  Step 4: collect() finished. Returned 7 distinction records:
+    Aarav Sharma (CSE) -> 88.5 [Distinction]
+    Meera Iyer (MECH) -> 81.5 [Distinction]
+    Karthik Reddy (IT) -> 92.0 [Distinction]
+    Sneha Kulkarni (CSE) -> 95.5 [Distinction]
+    Siddharth Rao (CIVIL) -> 84.0 [Distinction]
+    Neha Patel (CSE) -> 91.0 [Distinction]
+    Kavya Krishnan (IT) -> 86.5 [Distinction]
+
+--- [Task 6] Spark RDD Lineage & DAG Inspection (toDebugString) ---
+
+  [DAG 1] Narrow + Wide Transformation DAG (deptCountsRDD):
+(4) DepartmentCountsRDD ShuffledRDD[11] at sortByKey at StudentPerformanceApp.scala:98 []
+ +-(4) ShuffledRDD[8] at reduceByKey at StudentPerformanceApp.scala:97 []
+    +-(4) MapPartitionsRDD[7] at map at StudentPerformanceApp.scala:96 []
+       |  StudentRecordsRDD ParallelCollectionRDD[0] at parallelize at StudentPerformanceApp.scala:76 []
+
+  [DAG 2] Multi-stage Filter + Sort DAG (highScorersRDD):
+(4) HighScorersRDD MapPartitionsRDD[6] at sortBy at StudentPerformanceApp.scala:90 []
+ |  ShuffledRDD[5] at sortBy at StudentPerformanceApp.scala:90 []
+ +-(4) MapPartitionsRDD[2] at sortBy at StudentPerformanceApp.scala:90 []
+    |  MapPartitionsRDD[1] at filter at StudentPerformanceApp.scala:89 []
+    |  StudentRecordsRDD ParallelCollectionRDD[0] at parallelize at StudentPerformanceApp.scala:76 []
+
+  [DAG 3] Chained Narrow Transformation DAG (lazyPipelineRDD):
+(4) LazyEvaluationPipelineRDD MapPartitionsRDD[23] at map at StudentPerformanceApp.scala:171 []
+ |  MapPartitionsRDD[22] at map at StudentPerformanceApp.scala:167 []
+ |  MapPartitionsRDD[21] at filter at StudentPerformanceApp.scala:163 []
+ |  StudentRecordsRDD ParallelCollectionRDD[0] at parallelize at StudentPerformanceApp.scala:76 []
+
+--- [Task 7 Preview] Partition Distribution Across Worker Tasks ---
+  Partition 0 -> 3 records [S101, S102, S103]
+  Partition 1 -> 4 records [S104, S105, S106, S107]
+  Partition 2 -> 4 records [S108, S109, S110, S111]
+  Partition 3 -> 4 records [S112, S113, S114, S115]

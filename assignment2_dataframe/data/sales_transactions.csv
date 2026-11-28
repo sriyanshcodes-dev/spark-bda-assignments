@@ -1,0 +1,52 @@
+Transaction_ID,Product_Name,Category,Store_Location,Quantity_Sold,Unit_Price,Transaction_Date
+TXN001,Dell Inspiron Laptop,Electronics,Bengaluru,2,54000,2026-01-05
+TXN002,Logitech Wireless Mouse,Accessories,Mumbai,15,850,2026-01-05
+TXN003,Ergonomic Office Chair,Furniture,Delhi,4,12500,2026-01-06
+TXN004,Samsung 27-inch Monitor,Electronics,Hyderabad,3,18500,2026-01-07
+TXN005,HP LaserJet Printer,Electronics,Chennai,2,16200,2026-01-08
+TXN006,Mechanical Keyboard,Accessories,Bengaluru,10,3200,2026-01-09
+TXN007,Standing Wooden Desk,Furniture,Pune,2,22000,2026-01-10
+TXN008,LG Microwave Oven,Appliances,Mumbai,3,11500,2026-01-11
+TXN009,Noise Cancelling Headphones,Electronics,Delhi,6,4500,2026-01-12
+TXN010,A4 Printing Paper Ream,Stationery,Chennai,25,320,2026-01-13
+TXN011,Apple iPad Air,Electronics,Mumbai,2,58000,2026-01-14
+TXN012,USB-C Multiport Hub,Accessories,Hyderabad,12,1450,2026-01-15
+TXN013,Philips Air Fryer,Appliances,Bengaluru,4,7800,2026-01-16
+TXN014,Bookshelf 5-Tier,Furniture,Delhi,3,6800,2026-01-17
+TXN015,Whiteboard Magnetic,Stationery,Pune,5,1800,2026-01-18
+TXN016,Logitech Wireless Mouse,Accessories,Bengaluru,20,850,2026-01-19
+TXN017,Sony Bluetooth Speaker,Electronics,Chennai,5,6400,2026-01-20
+TXN018,Bosch Dish Washer,Appliances,Mumbai,1,42000,2026-01-21
+TXN019,Executive Leather Chair,Furniture,Hyderabad,2,19500,2026-01-22
+TXN020,Mechanical Keyboard,Accessories,Delhi,8,3200,2026-01-23
+TXN021,Samsung 27-inch Monitor,Electronics,Bengaluru,4,18500,2026-01-24
+TXN022,A4 Printing Paper Ream,Stationery,Mumbai,18,320,2026-01-25
+TXN023,Dyson Vacuum Cleaner,Appliances,Delhi,2,34000,2026-01-26
+TXN024,Laptop Cooling Pad,Accessories,Pune,9,1100,2026-01-27
+TXN025,Dell Inspiron Laptop,Electronics,Hyderabad,1,54000,2026-01-28
+TXN026,Study Table Compact,Furniture,Chennai,3,8900,2026-01-29
+TXN027,Philips Air Fryer,Appliances,Pune,2,7800,2026-01-30
+TXN028,Gel Pen Pack (12 pcs),Stationery,Bengaluru,30,180,2026-02-01
+TXN029,USB-C Multiport Hub,Accessories,Mumbai,14,1450,2026-02-02
+TXN030,HP LaserJet Printer,Electronics,Delhi,1,16200,2026-02-03
+TXN031,Ergonomic Office Chair,Furniture,Bengaluru,5,12500,2026-02-04
+TXN032,LG Microwave Oven,Appliances,Hyderabad,2,11500,2026-02-05
+TXN033,Logitech Wireless Mouse,Accessories,Chennai,16,850,2026-02-06
+TXN034,Sony Bluetooth Speaker,Electronics,Mumbai,4,6400,2026-02-07
+TXN035,Noise Cancelling Headphones,Electronics,Pune,3,4500,2026-02-08
+TXN036,Standing Wooden Desk,Furniture,Delhi,1,22000,2026-02-09
+TXN037,A4 Printing Paper Ream,Stationery,Hyderabad,22,320,2026-02-10
+TXN038,Apple iPad Air,Electronics,Bengaluru,1,58000,2026-02-11
+TXN039,Laptop Cooling Pad,Accessories,Chennai,7,1100,2026-02-12
+TXN040,Executive Leather Chair,Furniture,Mumbai,3,19500,2026-02-13
+TXN041,Mechanical Keyboard,Accessories,,6,3200,2026-02-14
+TXN042,Samsung 27-inch Monitor,Electronics,Pune,-2,18500,2026-02-15
+TXN043,Philips Air Fryer,Appliances,Delhi,,7800,2026-02-16
+TXN044,,Stationery,Mumbai,10,450,2026-02-17
+TXN045,Dell Inspiron Laptop,Electronics,Chennai,2,0,2026-02-18
+TXN046,Whiteboard Magnetic,Stationery,Bengaluru,4,1800,2026-02-19
+TXN047,Dyson Vacuum Cleaner,Appliances,Hyderabad,1,34000,2026-02-20
+TXN048,Bosch Dish Washer,Appliances,Bengaluru,2,42000,2026-02-21
+TXN049,Gel Pen Pack (12 pcs),Stationery,Delhi,40,180,2026-02-22
+TXN050,USB-C Multiport Hub,Accessories,Pune,10,1450,2026-02-23
+
